@@ -1,0 +1,14 @@
+# Dependencies for running the notebooks locally (outside Colab).
+# Inside Colab, dependencies are preinstalled or installed by the notebooks themselves.
+
+# StyleGAN2-ADA training & sampling notebooks.
+# The original StyleGAN2-ADA implementation requires TensorFlow 1.x
+# (in Colab, switch with: %tensorflow_version 1.x).
+tensorflow==1.15
+numpy
+scipy
+Pillow
+requests
+
+# remove_duplicates.ipynb (data filtering).
+imagededup
