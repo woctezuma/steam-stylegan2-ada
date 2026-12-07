@@ -11,6 +11,20 @@ The goal of this [Colab][colab-website] notebook is to capture the distribution 
 [![Open In Colab][colab-badge]][colab-notebook-sampling]
 -   To automatically resume training from the latest checkpoint, you will have to use [my fork][stylegan2-ada-fork] of StyleGAN2-ADA.
 
+## Requirements
+
+-   A Google account, with the dataset and the checkpoints stored in Google Drive (mounted with the built-in `google.colab.drive` module; no extra package needed),
+-   Python 3.8+ with TensorFlow 1.x (in Colab, switch with `%tensorflow_version 1.x`),
+-   A GPU runtime (recommended; training is impractical on CPU),
+-   When running outside Colab, install the dependencies listed in [`requirements.txt`](requirements.txt).
+
+## Troubleshooting
+
+-   **TensorFlow 2.x errors:** the original StyleGAN2-ADA implementation requires TensorFlow 1.x. Run the `%tensorflow_version 1.x` cell first.
+-   **Out of memory:** reduce `--kimg`, use a smaller resolution, or switch to a more powerful GPU runtime.
+-   **Colab session disconnected during training:** snapshots are saved regularly (`--snap`), so resume with `--resume=latest` (see the training notebook).
+-   **Checkpoint not found in the sampling notebook:** check the parameters cell (`result_folder_name_to_load` and `network_base_name`) against the folder names in `My Drive/training-runs`.
+
 ## Data
 
 The dataset consists of 14k Steam banners with RGB channels and resized from 300x450 to 256x256 resolution.
