@@ -4,7 +4,7 @@
 # StyleGAN2-ADA training & sampling notebooks.
 # The original StyleGAN2-ADA implementation requires TensorFlow 1.x
 # (in Colab, switch with: %tensorflow_version 1.x).
-tensorflow==1.15
+tensorflow==2.12.1
 numpy
 scipy
 Pillow
