@@ -9,19 +9,21 @@ The goal of this [Colab][colab-website] notebook is to capture the distribution 
 [![Open In Colab][colab-badge]][colab-notebook-training]
 -   Run [`StyleGAN2_ADA_image_sampling.ipynb`][colab-notebook-sampling] to generate images with a trained StyleGAN2-ADA model,
 [![Open In Colab][colab-badge]][colab-notebook-sampling]
--   To automatically resume training from the latest checkpoint, you will have to use [my fork][stylegan2-ada-fork] of StyleGAN2-ADA.
+-   The training and sampling notebooks use the same pinned revision of [my fork][stylegan2-ada-fork] of StyleGAN2-ADA; the sampling notebook applies a small compatibility patch for projection at non-1024 resolutions.
 
 ## Requirements
 
 -   A Google account, with the dataset and the checkpoints stored in Google Drive (mounted with the built-in `google.colab.drive` module; no extra package needed),
--   Python 3.8+ with TensorFlow 1.x (in Colab, switch with `%tensorflow_version 1.x`),
--   A GPU runtime (recommended; training is impractical on CPU),
--   When running outside Colab, install the dependencies listed in [`requirements.txt`](requirements.txt).
+-   For training and sampling, 64-bit Python 3.7 with TensorFlow 1.15 on Linux (in Colab, switch with `%tensorflow_version 1.x`; outside Colab, use [`requirements.txt`](requirements.txt)),
+-   For `remove_duplicates.ipynb`, a separate Python 3.7 environment with [`requirements-dedup.txt`](requirements-dedup.txt); its NumPy and Pillow pins intentionally differ from the training environment,
+-   A GPU runtime (recommended; training is impractical on CPU), with NVIDIA drivers, CUDA 10.0, and cuDNN 7.5 for local training.
+
+The notebooks use Colab-specific Google Drive and IPython commands. The requirements files cover their Python dependencies when adapting them for local use; use separate virtual environments for training and filtering.
 
 ## Troubleshooting
 
 -   **TensorFlow 2.x errors:** the original StyleGAN2-ADA implementation requires TensorFlow 1.x. Run the `%tensorflow_version 1.x` cell first.
--   **Out of memory:** reduce `--kimg`, use a smaller resolution, or switch to a more powerful GPU runtime.
+-   **Out of memory:** reduce `--mbgpu` (mini-batch per GPU) or `--mb` (total mini-batch), use a smaller resolution, or switch to a more powerful GPU runtime. `--kimg` controls training duration and does not reduce memory usage.
 -   **Colab session disconnected during training:** snapshots are saved regularly (`--snap`), so resume with `--resume=latest` (see the training notebook).
 -   **Checkpoint not found in the sampling notebook:** check the parameters cell (`result_folder_name_to_load` and `network_base_name`) against the folder names in `My Drive/training-runs`.
 
