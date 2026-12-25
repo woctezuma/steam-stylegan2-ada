@@ -4,7 +4,7 @@ imagededup==0.2.2
 matplotlib==3.3.4
 numpy==1.16.6
 opencv-python-headless==4.8.1.78
-Pillow==6.2.2
+Pillow==13.0.0
 PyWavelets==1.0.3
 h5py==2.10.0
 protobuf==5.29.6
