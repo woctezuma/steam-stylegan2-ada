@@ -2,7 +2,7 @@
 # Use a separate environment from requirements.txt.
 imagededup==0.2.2
 matplotlib==3.3.4
-numpy==1.16.6
+numpy==1.22.0
 opencv-python-headless==4.8.1.78
 Pillow==6.2.2
 PyWavelets==1.0.3
