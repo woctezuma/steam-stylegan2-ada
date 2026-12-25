@@ -1,7 +1,7 @@
 # Training and sampling with Python 3.7 on Linux x86_64.
 # Use a separate environment from requirements-dedup.txt.
 tensorflow==1.15.5
-numpy==1.18.5
+numpy==1.22.0
 scipy==1.3.3
 Pillow==13.0.0
 requests==2.33.0
